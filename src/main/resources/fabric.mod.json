@@ -3,13 +3,14 @@
 	"id": "iron_fence",
 	"version": "${version}",
 	"name": "Iron Fence",
-	"description": "Add 5 different kinds of fences",
+	"description": "Add many different kinds of fences",
 	"authors": [
 		"XGJS"
 	],
 	"contact": {
 		"homepage": "https://space.bilibili.com/1328815668",
-		"sources": "https://github.com/XGJSJS/Iron-Fence"
+		"sources": "https://github.com/XGJSJS/Iron-Fence",
+		"issues": "https://github.com/XGJSJS/Iron-Fence/issues"
 	},
 	"license": "MIT License",
 	"icon": "assets/iron_fence/icon.png",
@@ -17,15 +18,14 @@
 	"entrypoints": {
 		"main": [
 			"net.xgjs.iron_fence.IronFenceMod"
+		],
+		"fabric-datagen": [
+			"net.xgjs.iron_fence.IronFenceDataGenerator"
 		]
 	},
 	"depends": {
-		"fabricloader": ">=0.14.21",
-		"minecraft": "~1.20.6",
-		"java": ">=21",
+		"fabricloader": "*",
+		"minecraft": ">=1.21 <=1.21.1",
 		"fabric-api": "*"
-	},
-	"suggests": {
-		"another-mod": "*"
 	}
 }

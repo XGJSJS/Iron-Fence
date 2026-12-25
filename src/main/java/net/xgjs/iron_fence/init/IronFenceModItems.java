@@ -1,12 +1,12 @@
 package net.xgjs.iron_fence.init;
 
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.block.Block;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 
 public class IronFenceModItems {
 	public static final Item IRON_FENCE;
@@ -23,8 +23,8 @@ public class IronFenceModItems {
 	public static void load() {}
 
 	private static Item register(Block block) {
-		ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(content -> content.add(block));
-		return Registry.register(Registries.ITEM, Registries.BLOCK.getId(block), new BlockItem(block, new Item.Settings()));
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> content.accept(block));
+		return Registry.register(BuiltInRegistries.ITEM, BuiltInRegistries.BLOCK.getKey(block), new BlockItem(block, new Item.Properties()));
 	}
 
 	static {
@@ -38,5 +38,7 @@ public class IronFenceModItems {
 		GOLD_FENCE_GATE = register(IronFenceModBlocks.GOLD_FENCE_GATE);
 		EMERALD_FENCE = register(IronFenceModBlocks.EMERALD_FENCE);
 		EMERALD_FENCE_GATE = register(IronFenceModBlocks.EMERALD_FENCE_GATE);
+		IronFenceModBlocks.COPPER_FENCES.forEach(IronFenceModItems::register);
+		IronFenceModBlocks.COPPER_FENCE_GATES.forEach(IronFenceModItems::register);
 	}
 }

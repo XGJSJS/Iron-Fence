@@ -4,9 +4,6 @@ Iron Fence是一个我的世界模组，增加了一些方块
 ## 许可证
 MIT License
 
-Copyright (c) 2023 XGJSJS
-## 使用
-Fabric/Forge
-我的世界版本： 1.19.2 1.19.3 1.19.4
-## 开发
-直接运行`gradlew build`
+Copyright (c) 2023 XGJS
+## 当前分支
+Fabric 1.21(.1)

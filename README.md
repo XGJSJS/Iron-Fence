@@ -4,9 +4,6 @@ Iron Fence is a minecraft mod that add some blocks
 ## License
 MIT License
 
-Copyright (c) 2023 XGJSJS
-## Use
-Fabric/Forge
-Minecraft Version: 1.19.2 1.19.3 1.19.4
-## For development
-Run `gradlew build` directly
+Copyright (c) 2023 XGJS
+## Current branch
+Fabric 1.21(.1)
