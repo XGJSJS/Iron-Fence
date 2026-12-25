@@ -2,9 +2,9 @@ name: Build With JDK21
 
 on:
   push:
-    branches: [ "26.1", "neoforge-26.1" ]
+    branches: [ "1.20.6", "1.21", "1.21.11", "26.1", "neoforge-26.1" ]
   pull_request:
-    branches: [ "26.1", "neoforge-26.1" ]
+    branches: [ "1.20.6", "1.21", "1.21.11", "26.1", "neoforge-26.1" ]
 
 permissions:
   contents: read
@@ -26,6 +26,9 @@ jobs:
 
       - name: Grant execute permission for gradlew
         run: chmod +x ./gradlew
+
+      - name: Run Datagen
+        run: ./gradlew runDatagen
 
       - name: Build and test with Gradle
         run: ./gradlew build
