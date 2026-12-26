@@ -1,46 +1,108 @@
 package net.xgjs.iron_fence;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.data.recipes.RecipeProvider;
-import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
 
-@EventBusSubscriber(bus = EventBusSubscriber.Bus.MOD, modid = IronFenceMod.MOD_ID)
 public class IronFenceRecipeProvider extends RecipeProvider {
     public IronFenceRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries);
     }
 
+    private static final TagKey<Item> FENCE_GATES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "fence_gates"));
+
     @Override
-    protected void buildRecipes(@NotNull RecipeOutput recipeOutput) {
+    protected void buildRecipes(@NotNull RecipeOutput exporter) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, IronFenceModItems.DIAMOND_FENCE_GATE)
+                .requires(FENCE_GATES)
+                .requires(Items.DIAMOND)
+                .unlockedBy(getHasName(Items.DIAMOND), has(Items.DIAMOND))
+                .save(exporter);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, IronFenceModItems.EMERALD_FENCE_GATE)
+                .requires(FENCE_GATES)
+                .requires(Items.EMERALD)
+                .unlockedBy(getHasName(Items.EMERALD), has(Items.EMERALD))
+                .save(exporter);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, IronFenceModBlocks.COPPER_FENCE_GATES.unaffected())
+                .requires(FENCE_GATES)
+                .requires(Items.COPPER_INGOT)
+                .unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
+                .save(exporter);
+
+        netheriteSmithing(exporter, IronFenceModItems.DIAMOND_FENCE_GATE.get(), RecipeCategory.BUILDING_BLOCKS, IronFenceModItems.NETHERITE_FENCE_GATE.get());
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, IronFenceModBlocks.COPPER_FENCES.unaffected(), 6)
+                .pattern("121")
+                .pattern("121")
+                .define('1', Items.COPPER_BLOCK)
+                .define('2', Items.COPPER_INGOT)
+                .unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
+                .save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, IronFenceModItems.DIAMOND_FENCE, 6)
+                .pattern("121")
+                .pattern("121")
+                .define('1', Items.DIAMOND_BLOCK)
+                .define('2', Items.DIAMOND)
+                .unlockedBy(getHasName(Items.DIAMOND), has(Items.DIAMOND))
+                .save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, IronFenceModItems.EMERALD_FENCE, 6)
+                .pattern("121")
+                .pattern("121")
+                .define('1', Items.EMERALD_BLOCK)
+                .define('2', Items.EMERALD)
+                .unlockedBy(getHasName(Items.EMERALD), has(Items.EMERALD))
+                .save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, IronFenceModItems.GOLD_FENCE, 3)
+                .pattern("121")
+                .pattern("121")
+                .define('1', Items.GOLD_INGOT)
+                .define('2', Items.GOLD_NUGGET)
+                .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT))
+                .save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, IronFenceModItems.GOLD_FENCE_GATE)
+                .pattern("121")
+                .pattern("121")
+                .define('1', Items.GOLD_NUGGET)
+                .define('2', Items.GOLD_INGOT)
+                .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT))
+                .save(exporter);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, IronFenceModItems.IRON_FENCE, 3)
-                .pattern("INI")
-                .pattern("INI")
-                .define('I', Items.IRON_INGOT)
-                .define('N', Items.IRON_NUGGET)
-                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
-                .save(recipeOutput);
+                .pattern("121")
+                .pattern("121")
+                .define('1', Items.IRON_INGOT)
+                .define('2', Items.IRON_NUGGET)
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .save(exporter);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, IronFenceModItems.IRON_FENCE_GATE)
-                .pattern("NIN")
-                .pattern("NIN")
-                .define('I', Items.IRON_INGOT)
-                .define('N', Items.IRON_NUGGET)
-                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
-                .save(recipeOutput);
-    }
+                .pattern("121")
+                .pattern("121")
+                .define('1', Items.IRON_NUGGET)
+                .define('2', Items.IRON_INGOT)
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .save(exporter);
 
-    @SubscribeEvent
-    public static void generate(final GatherDataEvent event) {
-        event.getGenerator().addProvider(event.includeServer(), new IronFenceRecipeProvider(event.getGenerator().getPackOutput(), event.getLookupProvider()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, IronFenceModItems.NETHERITE_FENCE, 6)
+                .pattern("121")
+                .pattern("121")
+                .define('1', Items.NETHERITE_BLOCK)
+                .define('2', Items.NETHERITE_INGOT)
+                .unlockedBy(getHasName(Items.NETHERITE_INGOT), has(Items.NETHERITE_INGOT))
+                .save(exporter);
     }
 }

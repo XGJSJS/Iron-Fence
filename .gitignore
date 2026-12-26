@@ -25,3 +25,5 @@ run-data
 backup
 
 repo
+/src/main/generated
+/src/generated
