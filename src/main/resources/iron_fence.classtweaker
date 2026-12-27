@@ -1,0 +1,2 @@
+classTweaker  v1  official
+accessible field net/minecraft/client/data/models/BlockModelGenerators TEXTURED_MODELS Ljava/util/Map;

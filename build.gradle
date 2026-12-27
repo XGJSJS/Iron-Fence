@@ -15,12 +15,7 @@ repositories {
 }
 
 loom {
-//	mods {
-//		"iron_fence" {
-//			sourceSet sourceSets.main
-//		}
-//	}
-
+	accessWidenerPath = file("src/main/resources/iron_fence.classtweaker")
 }
 
 dependencies {
@@ -64,5 +59,12 @@ publishing {
 
 	repositories {
 
+	}
+}
+
+fabricApi {
+	configureDataGeneration() {
+		client = true
+		modId = "iron_fence"
 	}
 }
