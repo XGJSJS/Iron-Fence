@@ -28,7 +28,7 @@ public class WeatheringCopperFenceBlock extends FenceBlock implements Weathering
     }
 
     @Override
-    public WeatherState getAge() {
+    public @NonNull WeatherState getAge() {
         return this.weatherState;
     }
 }

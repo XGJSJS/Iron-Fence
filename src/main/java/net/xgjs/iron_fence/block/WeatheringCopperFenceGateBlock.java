@@ -34,7 +34,7 @@ public class WeatheringCopperFenceGateBlock extends FenceGateBlock implements We
     }
 
     @Override
-    public WeatherState getAge() {
+    public @NonNull WeatherState getAge() {
         return this.weatherState;
     }
 }
