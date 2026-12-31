@@ -5,6 +5,7 @@ import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -15,7 +16,7 @@ import net.xgjs.iron_fence.block.WeatheringCopperFenceGateBlock;
 import java.util.function.Function;
 
 public class IronFenceModBlocks {
-	public static final WoodType METAL = new WoodType("metal", BlockSetType.IRON, SoundType.METAL, SoundType.METAL, SoundEvents.FENCE_GATE_CLOSE, SoundEvents.FENCE_GATE_OPEN);
+	public static final WoodType METAL = new WoodType("metal", BlockSetType.IRON, BlockSoundSets.METAL, BlockSoundSets.METAL, SoundEvents.FENCE_GATE_CLOSE, SoundEvents.FENCE_GATE_OPEN);
 	public static final Block IRON_FENCE;
 	public static final Block IRON_FENCE_GATE;
 	public static final Block NETHERITE_FENCE;
@@ -68,10 +69,10 @@ public class IronFenceModBlocks {
 		EMERALD_FENCE = registerFence("emerald", Blocks.EMERALD_BLOCK);
 		EMERALD_FENCE_GATE = registerFenceGate("emerald", Blocks.EMERALD_BLOCK);
 		COPPER_FENCES = WeatheringCopperCollection.registerBlocks(createSimpleCopper("copper_fence"),
-				IronFenceModBlocks::register, (state, p) -> new FenceBlock(p), WeatheringCopperFenceBlock::new,
+				IronFenceModBlocks::register, (_, p) -> new FenceBlock(p), WeatheringCopperFenceBlock::new,
 				state -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().pick(state)));
 		COPPER_FENCE_GATES = WeatheringCopperCollection.registerBlocks(createSimpleCopper("copper_fence_gate"),
-				IronFenceModBlocks::register, (state, p) -> new FenceGateBlock(METAL, p), WeatheringCopperFenceGateBlock::new,
+				IronFenceModBlocks::register, (_, p) -> new FenceGateBlock(METAL, p), WeatheringCopperFenceGateBlock::new,
 				state -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().pick(state)));
 
 		OxidizableBlocksRegistry.registerWeatheringCopperBlocks(COPPER_FENCES);
